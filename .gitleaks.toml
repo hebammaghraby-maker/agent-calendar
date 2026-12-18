@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Env var names and model IDs, not secrets"
+regexes = ['''Llama-4-Maverick-17B-128E-Instruct-FP8''']
