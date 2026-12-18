@@ -1,0 +1,3 @@
+# Python venv tooling for Agent Calendar.
+# nodeenv installs a self-contained Node.js runtime inside the venv (the app is Node/React).
+nodeenv==1.9.1

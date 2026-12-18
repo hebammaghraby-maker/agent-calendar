@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Blocks commits that include local secrets/private files, then runs gitleaks if it's installed.
+set -euo pipefail
+
+blocked="$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^(\.env(\..*)?|data/.*|skills/local/.*)$' | grep -v '^\.env\.example$' || true)"
+if [ -n "$blocked" ]; then
+  echo "✋ These files must stay local (unstage with: git restore --staged <file>):"
+  echo "$blocked" | sed 's/^/   /'
+  exit 1
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  if gitleaks git --help >/dev/null 2>&1; then
+    gitleaks git --pre-commit --staged --redact --no-banner
+  else
+    gitleaks protect --staged --redact --no-banner   # gitleaks < 8.19
+  fi
+else
+  echo "ℹ gitleaks not installed; skipping the secret scan (brew install gitleaks)."
+fi

@@ -1,0 +1,42 @@
+# ---- Agent Calendar ----
+
+# Python venv (also hosts the Node.js runtime via nodeenv)
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node / build output
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Runtime data: schedules, run logs, executor settings (machine-specific)
+data/
+*.json.tmp
+
+# Local copy of the tutorial video (published on YouTube; linked from the README)
+docs/tutorial.mp4
+docs/tutorial.srt
+
+# Logs
+*.log
+npm-debug.log*
+
+# Private skills (work/company specific) — kept out of the public repo
+skills/local/
+
+# Secrets / local env
+.env
+.env.*
+!.env.example
+
+# Generated shortcut (recreate with ./make_shortcut.sh)
+*.app/
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
